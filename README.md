@@ -6,8 +6,14 @@ Ce dépôt contient le site statique généré par `npm run export:web` (Expo Ro
 
 ## Déploiement
 
-Servir le contenu à la racine d'un hébergement statique en HTTPS (GitHub Pages, Cloudflare Pages, Netlify…). Le service worker `sw.js` s'enregistre hors localhost ; les pages sont des fichiers `.html` (`profil.html`, `mesfiches.html`…).
+Servir le contenu à la racine d'un domaine en HTTPS : Cloudflare Pages, Netlify, ou GitHub Pages sur un site utilisateur (`https://<compte>.github.io`) ou avec un domaine personnalisé.
+
+GitHub Pages sur un dépôt de projet (`https://<compte>.github.io/emaths-pwa-app/`) ne convient pas : le build utilise des chemins absolus (`/manifest.json`, `/_expo/...`), qui donneraient des 404.
+
+Le service worker `sw.js` s'enregistre hors localhost. Les pages sont des fichiers `.html` (`profil.html`, `mesfiches.html`…).
 
 ## Mise à jour
 
-Remplacer les fichiers par le contenu d'un nouvel export (`dist/`), sans supprimer `.nojekyll`.
+1. Générer un nouvel export : `npm run export:web` dans le projet (dossier `dist/`).
+2. Supprimer tout le contenu du dépôt sauf `.nojekyll` et `README.md`.
+3. Recopier le contenu de `dist/` à la racine, puis commiter et pousser.
